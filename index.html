@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#14532d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://assets.youcan.shop/stores/8c56a4cec20b75fb00f3f0f3e842ae308ba5a240/gemini-generated-image-7fbjds7fbjds7fbj-11zon-FH5VDKL9iizJyY2lw6j29wFXp2l.webp" fetchpriority="high">
+<link rel="preconnect" href="https://assets.youcan.shop" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <!-- Meta Pixel -->
 <script>
@@ -61,7 +63,7 @@ label.f{font-weight:700;font-size:14px}
 .f.err input{border-color:#dc2626}
 .em{display:none;color:#dc2626;font-size:12.5px;font-weight:700}
 .f.err .em{display:block}
-.submit{margin:6px 0 0;width:100%}
+.submit{margin:6px 0 0;width:100%;font-size:clamp(15px,4.6vw,19px)}
 .submit[disabled]{opacity:.7;animation:none;cursor:wait}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center;font-size:12.5px;font-weight:700}
 .trust div{background:var(--bg);border-radius:12px;padding:10px 4px}
@@ -86,6 +88,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 16px 96px}
 .sticky a{flex:1;margin:0;padding:12px 8px;font-size:17px;width:auto}
 .wa{position:fixed;z-index:70;bottom:20px;left:max(14px,calc(50% - 256px));width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.28);transition:bottom .25s}
 .wa.up{bottom:92px}
+.wa.hide{opacity:0;pointer-events:none}
 .wa svg{width:32px;height:32px;fill:#fff}
 .wa:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
 </style>
@@ -96,8 +99,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 16px 96px}
 <div class="topbar"><span>🚚 توصيل مجاني وسريع لجميع المدن المغربية</span>•<span>🤝 الدفع نقداً عند الاستلام</span></div>
 
 <main>
-  <img class="pic" src="https://assets.youcan.shop/stores/8c56a4cec20b75fb00f3f0f3e842ae308ba5a240/person-holding-foot-in-pain-1ccfe0fc-2k-7-11zon-FH5H2Nxi5J1cyuS696sr8p43cEp.webp" width="2048" height="2048" alt="كل خطوة كتضربك عظمة الصبع" fetchpriority="high" decoding="async">
-  <!-- صورة العرض الرئيسي (169 درهم): حط هنا <img src="رابط الصورة 2" width="2048" height="2048" fetchpriority="high" decoding="async" alt="باك الراحة الشاملة"> -->
+  <img class="pic" src="https://assets.youcan.shop/stores/8c56a4cec20b75fb00f3f0f3e842ae308ba5a240/gemini-generated-image-7fbjds7fbjds7fbj-11zon-FH5VDKL9iizJyY2lw6j29wFXp2l.webp" width="1856" height="2304" alt="باك الراحة الشاملة: مصحح الإبهام + دعامات الكعب بـ 169 درهم" fetchpriority="high" decoding="async">
+  <a class="cta" href="#order" data-goto>👇 اطلب الباك الآن — الدفع عند الاستلام</a>
   <img class="pic" src="https://assets.youcan.shop/stores/8c56a4cec20b75fb00f3f0f3e842ae308ba5a240/foot-pain-problems-infographic-afcf1307-2k-5-11zon-FH5GyAfgTwCnqrxlOFfPiTcifWZ.webp" width="2048" height="2048" alt="المشاكل الأربعة للقدم" loading="lazy" decoding="async">
   <img class="pic" src="https://assets.youcan.shop/stores/8c56a4cec20b75fb00f3f0f3e842ae308ba5a240/person-holding-painful-heel-5ed7e502-2k-8-11zon-FH5H3GxygVCswsGWPYw2SuG87mQ.webp" width="2048" height="2048" alt="حرقان الكعب في الصباح" loading="lazy" decoding="async">
   <a class="cta" href="#order" data-goto>🔥 اطلب الباك الآن — الدفع عند الاستلام</a>
@@ -140,7 +143,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 16px 96px}
         <input type="text" name="name" autocomplete="name" placeholder="الاسم الكامل" required>
         <span class="em">كتب الاسم الكامل ديالك</span></label>
       <label class="f" id="fPhone">رقم الهاتف
-        <input type="tel" name="phone" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="رقم الهاتف - مثال: 06XXXXXXXX" required>
+        <input type="tel" name="phone" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="رقم الهاتف - مثال: 0612345678" required>
         <span class="em">رقم الهاتف خاصو يبدا بـ 05 أو 06 أو 07 ويكون 10 أرقام</span></label>
       <label class="f" id="fCity">المدينة
         <input type="text" name="city" autocomplete="address-level2" placeholder="المدينة" required>
@@ -206,7 +209,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 16px 96px}
 
   // إظهار الشريط العائم وإخفاؤه عند الوصول للفورم
   var formVisible = false, passedHero = false;
-  function updSticky(){var on=passedHero && !formVisible;sticky.classList.toggle('show',on);var w=$('#wa');if(w)w.classList.toggle('up',on)}
+  function updSticky(){var on=passedHero && !formVisible;sticky.classList.toggle('show',on);var w=$('#wa');if(w){w.classList.toggle('up',on);w.classList.toggle('hide',formVisible)}}
   window.addEventListener('scroll',function(){passedHero = window.scrollY > 500; updSticky()},{passive:true});
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(en){formVisible = en[0].isIntersecting; updSticky()},{threshold:.15}).observe(order);
